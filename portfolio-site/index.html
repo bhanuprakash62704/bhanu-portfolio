@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bhanu — Data Analyst</title>
+<meta name="description" content="Data Analyst portfolio — SQL, Power BI and data storytelling projects built on 17 seasons of IPL cricket data.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lora:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="vendor/plotly.min.js"></script>
+<style>
+  :root{
+    --paper: #faf8f4;
+    --paper-2: #f2efe6;
+    --card: #ffffff;
+    --line: #e6e1d5;
+    --ink: #2b2b28;
+    --muted: #7c7869;
+    --navy: #3d5a6c;
+    --terracotta: #c1694f;
+    --olive: #7d8f56;
+    --gold: #c99a48;
+    --serif: 'Lora', serif;
+    --body: 'Inter', sans-serif;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--paper); color:var(--ink); font-family:var(--body);
+    line-height:1.65;
+  }
+  .wrap{max-width:1080px; margin:0 auto; padding:0 28px;}
+  a{color:inherit;}
+  img{max-width:100%; display:block;}
+
+  /* ---------- NAV ---------- */
+  nav{
+    position:sticky; top:0; z-index:50;
+    background:var(--paper); border-bottom:1px solid var(--line);
+  }
+  nav .wrap{display:flex; align-items:center; justify-content:space-between; height:64px;}
+  .brand{font-family:var(--serif); font-weight:700; font-size:1.25rem; letter-spacing:.3px;}
+  .brand .dot{color:var(--terracotta);}
+  nav ul{display:flex; gap:30px; list-style:none;}
+  nav ul a{font-size:.92rem; color:var(--muted); text-decoration:none; font-weight:500; transition:color .2s;}
+  nav ul a:hover{color:var(--terracotta);}
+
+  /* ---------- HERO ---------- */
+  header.hero{padding:76px 0 56px;}
+  .eyebrow{
+    font-size:.82rem; color:var(--navy); letter-spacing:1.2px;
+    text-transform:uppercase; font-weight:600; margin-bottom:20px;
+  }
+  h1{
+    font-family:var(--serif); font-size:clamp(2.1rem, 4.6vw, 3.3rem); line-height:1.18;
+    font-weight:600; letter-spacing:-0.2px; max-width:760px; color:var(--ink);
+  }
+  h1 em{font-style:italic; color:var(--terracotta);}
+  .hero-sub{color:var(--muted); font-size:1.08rem; max-width:600px; margin:20px 0 30px;}
+  .hero-links{display:flex; gap:12px; flex-wrap:wrap;}
+  .btn{
+    padding:11px 20px; border-radius:6px; font-weight:600; font-size:.9rem;
+    text-decoration:none; display:inline-flex; align-items:center; gap:8px; transition:all .2s;
+    border:1px solid var(--line);
+  }
+  .btn-primary{background:var(--navy); color:#fff; border-color:var(--navy);}
+  .btn-primary:hover{background:#324a59;}
+  .btn-ghost{color:var(--ink); background:var(--card);}
+  .btn-ghost:hover{border-color:var(--terracotta); color:var(--terracotta);}
+
+  .stat-strip{
+    display:grid; grid-template-columns:repeat(4,1fr); gap:1px; background:var(--line);
+    border:1px solid var(--line); border-radius:8px; overflow:hidden; margin-top:50px;
+  }
+  .stat{background:var(--card); padding:20px 18px;}
+  .stat .num{font-family:var(--serif); font-size:1.6rem; font-weight:700; color:var(--navy);}
+  .stat .lbl{color:var(--muted); font-size:.76rem; margin-top:4px; text-transform:uppercase; letter-spacing:.4px;}
+
+  /* ---------- SECTIONS ---------- */
+  section{padding:64px 0;}
+  .sec-head{margin-bottom:38px;}
+  .sec-tag{font-size:.78rem; color:var(--terracotta); text-transform:uppercase; letter-spacing:1.3px; font-weight:600;}
+  .sec-title{font-family:var(--serif); font-size:1.8rem; font-weight:600; margin-top:8px; color:var(--ink);}
+  .sec-desc{color:var(--muted); max-width:620px; margin-top:10px;}
+
+  /* ---------- PROJECT CARDS ---------- */
+  .project{
+    border:1px solid var(--line); border-radius:12px; overflow:hidden; margin-bottom:32px;
+    background:var(--card);
+  }
+  .project-head{padding:28px 30px 0;}
+  .project-cat{font-size:.75rem; color:var(--navy); text-transform:uppercase; letter-spacing:1.1px; font-weight:600;}
+  .project-title{font-family:var(--serif); font-size:1.45rem; font-weight:600; margin:8px 0 10px; color:var(--ink);}
+  .project-desc{color:var(--muted); font-size:.94rem; max-width:700px;}
+  .tags{display:flex; gap:8px; flex-wrap:wrap; margin:16px 0 22px;}
+  .tag{
+    background:var(--paper-2); border:1px solid var(--line); color:var(--navy);
+    font-size:.74rem; padding:4px 11px; border-radius:20px; font-weight:500;
+  }
+  .project-links{display:flex; gap:12px; padding:0 30px 26px;}
+  .project-links a{
+    font-size:.85rem; font-weight:600; color:var(--ink); text-decoration:none;
+    display:flex; align-items:center; gap:6px; border:1px solid var(--line); padding:8px 14px; border-radius:6px;
+    background:var(--paper);
+  }
+  .project-links a:hover{border-color:var(--terracotta); color:var(--terracotta);}
+  .shots{display:flex; flex-direction:column; gap:22px; padding:24px 30px 30px; background:var(--paper); border-top:1px solid var(--line);}
+  .shot{border:1px solid var(--line); border-radius:8px; overflow:hidden; background:#fff;}
+  .shot img{width:100%; display:block;}
+  .shot-cap{padding:10px 16px; font-size:.8rem; color:var(--muted); border-top:1px solid var(--line); background:var(--paper-2);}
+  .metrics-row{display:flex; gap:0; border-top:1px solid var(--line); flex-wrap:wrap;}
+  .metric-box{flex:1; min-width:150px; padding:16px 22px; border-right:1px solid var(--line);}
+  .metric-box .v{font-family:var(--serif); font-size:1.25rem; color:var(--terracotta); font-weight:700;}
+  .metric-box .k{color:var(--muted); font-size:.74rem; text-transform:uppercase; margin-top:2px;}
+  .placeholder-shot{
+    padding:36px 30px; text-align:center; color:var(--muted); font-size:.9rem;
+    border:1px dashed var(--line); margin:0 30px 24px; border-radius:8px; background:var(--paper-2);
+  }
+  .placeholder-shot strong{color:var(--navy); display:block; margin-bottom:6px; font-size:.78rem; text-transform:uppercase; letter-spacing:.4px;}
+  .placeholder-shot code{background:var(--card); padding:1px 5px; border-radius:3px; border:1px solid var(--line);}
+  .chart-box{background:var(--card); border:1px solid var(--line); border-radius:10px; padding:8px; margin:0 30px 24px;}
+
+  /* ---------- SKILLS ---------- */
+  .skills-grid{display:grid; grid-template-columns:repeat(auto-fit, minmax(230px,1fr)); gap:14px;}
+  .skill-card{background:var(--card); border:1px solid var(--line); border-radius:10px; padding:20px;}
+  .skill-card h4{font-family:var(--serif); font-size:1rem; color:var(--navy); margin-bottom:9px; font-weight:600;}
+  .skill-card p{color:var(--muted); font-size:.85rem; line-height:1.7;}
+
+  /* ---------- EXPERIENCE ---------- */
+  .timeline{border-left:2px solid var(--line); padding-left:26px; display:flex; flex-direction:column; gap:32px;}
+  .tl-item{position:relative;}
+  .tl-item::before{
+    content:""; position:absolute; left:-32px; top:4px; width:10px; height:10px;
+    border-radius:50%; background:var(--terracotta); border:3px solid var(--paper);
+  }
+  .tl-role{font-family:var(--serif); font-size:1.1rem; font-weight:600;}
+  .tl-org{color:var(--navy); font-size:.88rem; font-weight:600; margin-top:2px;}
+  .tl-date{color:var(--muted); font-size:.78rem; margin-top:2px;}
+  .tl-desc{color:var(--muted); font-size:.88rem; margin-top:9px; max-width:660px;}
+  .tl-desc ul{padding-left:18px; margin-top:6px; display:flex; flex-direction:column; gap:5px;}
+
+  /* ---------- CERTS / EDUCATION ---------- */
+  .cred-grid{display:grid; grid-template-columns:repeat(auto-fit, minmax(260px,1fr)); gap:14px;}
+  .cred-card{background:var(--card); border:1px solid var(--line); border-radius:10px; padding:20px;}
+  .cred-card .k{font-size:.72rem; color:var(--terracotta); text-transform:uppercase; letter-spacing:.6px; font-weight:600;}
+  .cred-card h4{font-family:var(--serif); font-size:1.02rem; margin:6px 0 4px; font-weight:600;}
+  .cred-card p{color:var(--muted); font-size:.85rem;}
+
+  /* ---------- FOOTER ---------- */
+  footer{border-top:1px solid var(--line); padding:48px 0 40px; margin-top:30px;}
+  .footer-grid{display:flex; justify-content:space-between; flex-wrap:wrap; gap:20px; align-items:center;}
+  .footer-links{display:flex; gap:20px; flex-wrap:wrap;}
+  .footer-links a{color:var(--muted); text-decoration:none; font-size:.9rem; font-weight:500;}
+  .footer-links a:hover{color:var(--terracotta);}
+  .footer-note{color:var(--muted); font-size:.78rem; margin-top:24px;}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <div class="brand">Bhanu<span class="dot">.</span></div>
+    <ul>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#credentials">Credentials</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="eyebrow">Data Analyst · Smyrna, TN · IPL Analytics Portfolio</div>
+    <h1>I turn messy data into <em>clear decisions.</em></h1>
+    <p class="hero-sub">Data Analyst with 4+ years across supply chain, fintech, and tech (Capital One, Quanta Computer). SQL · Python · Power BI · AWS/Azure/GCP. Below are three full projects — a SQL data warehouse, a Power BI dashboard, and a season-by-season records explorer — all built on 17 seasons of real IPL cricket data.</p>
+    <div class="hero-links">
+      <a class="btn btn-primary" href="#projects">View Projects</a>
+      <a class="btn btn-ghost" href="https://github.com/YOUR-GITHUB-USERNAME" target="_blank">GitHub ↗</a>
+      <a class="btn btn-ghost" href="https://www.linkedin.com/in/bhanu-prakash-reddy-poosapati/" target="_blank">LinkedIn ↗</a>
+      <a class="btn btn-ghost" href="Bhanu_Resume.pdf" target="_blank">Download Résumé</a>
+    </div>
+
+    <div class="stat-strip">
+      <div class="stat"><div class="num">1,095</div><div class="lbl">Matches Analyzed</div></div>
+      <div class="stat"><div class="num">260K+</div><div class="lbl">Deliveries Processed</div></div>
+      <div class="stat"><div class="num">17</div><div class="lbl">Seasons Covered</div></div>
+      <div class="stat"><div class="num">3</div><div class="lbl">End-to-End Projects</div></div>
+    </div>
+  </div>
+</header>
+
+<!-- ============ PROJECTS ============ -->
+<section id="projects">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-tag">Portfolio</div>
+      <div class="sec-title">Three end-to-end data projects</div>
+      <p class="sec-desc">Same dataset, three different disciplines — data engineering, business intelligence, and data storytelling — the core toolkit of a working data analyst.</p>
+    </div>
+
+    <!-- PROJECT: ETL/SQL -->
+    <div class="project">
+      <div class="project-head">
+        <div class="project-cat">Data Engineering</div>
+        <div class="project-title">IPL Data Warehouse &amp; SQL Analytics Pipeline</div>
+        <p class="project-desc">A full ETL pipeline that cleans and loads 1,095 matches and 260,920 ball-by-ball deliveries into a star-schema warehouse, plus 12 advanced SQL queries (CTEs, window functions, ranking) answering real cricket-analytics business questions.</p>
+        <div class="tags">
+          <span class="tag">Python</span><span class="tag">Pandas</span><span class="tag">SQL</span>
+          <span class="tag">Star Schema</span><span class="tag">ETL</span>
+        </div>
+      </div>
+      <div class="metrics-row">
+        <div class="metric-box"><div class="v">~3s</div><div class="k">Full pipeline runtime</div></div>
+        <div class="metric-box"><div class="v">0</div><div class="k">Data quality failures</div></div>
+        <div class="metric-box"><div class="v">12</div><div class="k">Analytical SQL queries</div></div>
+        <div class="metric-box"><div class="v">6</div><div class="k">Star-schema tables</div></div>
+      </div>
+      <div class="shots">
+        <div class="shot"><img src="assets/project1/01_team_win_pct.png" alt="Team win percentage chart"><div class="shot-cap">Win percentage by franchise — bars colored in each team's real colors</div></div>
+        <div class="shot"><img src="assets/project1/04_orange_cap_by_season.png" alt="Orange cap winner by season"><div class="shot-cap">Leading run-scorer, every IPL season since 2008</div></div>
+        <div class="shot"><img src="assets/project1/03_phase_analysis.png" alt="Match phase run rate analysis"><div class="shot-cap">How scoring risk shifts across the powerplay, middle overs, and death overs</div></div>
+      </div>
+      <div class="project-links">
+        <a href="https://github.com/YOUR-GITHUB-USERNAME/ipl-etl-sql-pipeline" target="_blank">View Code</a>
+        <a href="https://github.com/YOUR-GITHUB-USERNAME/ipl-etl-sql-pipeline/blob/main/README.md" target="_blank">Read Full README</a>
+      </div>
+    </div>
+
+    <!-- PROJECT: Power BI -->
+    <div class="project">
+      <div class="project-head">
+        <div class="project-cat">Business Intelligence</div>
+        <div class="project-title">IPL Executive Power BI Dashboard</div>
+        <p class="project-desc">A stakeholder-facing, multi-page Power BI dashboard on the same star schema — 20 DAX measures, role-playing dimensions, and a 4-page layout (Overview, Team Analysis, Player Analysis, Venue/Toss Insights) modeled the way I build dashboards professionally.</p>
+        <div class="tags">
+          <span class="tag">Power BI</span><span class="tag">DAX</span><span class="tag">Data Modeling</span>
+          <span class="tag">Star Schema</span>
+        </div>
+      </div>
+      <div class="chart-box">
+        <div id="dashChart1" style="width:100%; height:340px;"></div>
+      </div>
+      <div class="placeholder-shot">
+        <strong>Power BI screenshots go here</strong>
+        Build the .pbix from <code>data/</code> + <code>dax/measures.dax</code> in this project folder using Power BI Desktop, then export each page as an image and drop it into <code>assets/project2/</code> to replace this placeholder — full step-by-step guide is in the project README.
+      </div>
+      <div class="project-links">
+        <a href="https://github.com/YOUR-GITHUB-USERNAME/ipl-powerbi-dashboard" target="_blank">View Code &amp; Data Model</a>
+        <a href="https://github.com/YOUR-GITHUB-USERNAME/ipl-powerbi-dashboard/blob/main/dax/measures.dax" target="_blank">20 DAX Measures</a>
+      </div>
+    </div>
+
+    <!-- PROJECT: Season Records -->
+    <div class="project">
+      <div class="project-head">
+        <div class="project-cat">Data Storytelling</div>
+        <div class="project-title">IPL Season Records</div>
+        <p class="project-desc">A season-by-season look at three of the IPL's most-watched storylines: the highest team total, the Orange Cap (leading run-scorer), and the Purple Cap (leading wicket-taker) — for every season from 2008 to 2024.</p>
+        <div class="tags">
+          <span class="tag">SQL Window Functions</span><span class="tag">Tie-Handling Logic</span>
+          <span class="tag">Matplotlib</span><span class="tag">Data Storytelling</span>
+        </div>
+      </div>
+      <div class="metrics-row">
+        <div class="metric-box"><div class="v">17</div><div class="k">Seasons covered</div></div>
+        <div class="metric-box"><div class="v">973</div><div class="k">Highest single-season runs (Kohli, 2016)</div></div>
+        <div class="metric-box"><div class="v">287</div><div class="k">Highest team total (SRH, 2024)</div></div>
+        <div class="metric-box"><div class="v">3</div><div class="k">Records tracked per season</div></div>
+      </div>
+      <div class="shots">
+        <div class="shot"><img src="assets/project3/01_highest_score_by_season.png" alt="Highest team score by season"><div class="shot-cap">Highest team total posted each season — bars in the scoring team's own colors</div></div>
+        <div class="shot"><img src="assets/project3/02_orange_cap_by_season.png" alt="Orange cap winner by season"><div class="shot-cap">Orange Cap: leading run-scorer by season, record season highlighted</div></div>
+        <div class="shot"><img src="assets/project3/03_purple_cap_by_season.png" alt="Purple cap winner by season"><div class="shot-cap">Purple Cap: leading wicket-taker by season, record season(s) highlighted</div></div>
+      </div>
+      <div class="project-links">
+        <a href="https://github.com/YOUR-GITHUB-USERNAME/ipl-season-records" target="_blank">View Code</a>
+        <a href="https://github.com/YOUR-GITHUB-USERNAME/ipl-season-records/blob/main/README.md" target="_blank">Read Full README</a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ============ SKILLS ============ -->
+<section id="skills">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-tag">Toolkit</div>
+      <div class="sec-title">Skills &amp; Technologies</div>
+    </div>
+    <div class="skills-grid">
+      <div class="skill-card"><h4>Languages &amp; Query</h4><p>Python (Pandas, NumPy, Matplotlib) · SQL (PostgreSQL, MySQL, SQL Server, Snowflake) · R (basic)</p></div>
+      <div class="skill-card"><h4>BI &amp; Visualization</h4><p>Power BI · Tableau · Looker · Google Data Studio · Excel (Power Query, Pivot Tables, Macros)</p></div>
+      <div class="skill-card"><h4>Cloud Platforms</h4><p>AWS (S3, Redshift, Glue, Lambda, QuickSight) · Azure (Data Factory, Synapse, Azure SQL) · GCP (BigQuery, Dataflow)</p></div>
+      <div class="skill-card"><h4>Data Engineering</h4><p>Apache Spark · Apache Airflow · dbt · Talend · SSIS · REST APIs · ETL Pipeline Design</p></div>
+      <div class="skill-card"><h4>Databases</h4><p>Snowflake · Redshift · BigQuery · PostgreSQL · MySQL · Oracle · MongoDB</p></div>
+      <div class="skill-card"><h4>Statistical Methods</h4><p>A/B Testing · Regression · Time Series Forecasting · Cohort Analysis · KPI Development</p></div>
+      <div class="skill-card"><h4>Core Competencies</h4><p>Data Governance · Data Quality · Stakeholder Management · Business Requirements Gathering · Cross-Functional Collaboration</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ EXPERIENCE ============ -->
+<section id="experience">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-tag">Career</div>
+      <div class="sec-title">Experience</div>
+    </div>
+    <div class="timeline">
+      <div class="tl-item">
+        <div class="tl-role">Data Analyst</div>
+        <div class="tl-org">Quanta Computer</div>
+        <div class="tl-date">Jan 2026 — Present</div>
+        <div class="tl-desc">
+          <ul>
+            <li>Built SQL-based ETL pipelines moving supply chain &amp; manufacturing data into a centralized Snowflake warehouse, cutting processing time 35% and improving data quality.</li>
+            <li>Shipped Power BI dashboards tracking production yield, defect rates, and supplier on-time delivery — adopted by 4 cross-functional teams and executive leadership.</li>
+            <li>Automated recurring reporting in Python (Pandas), eliminating 15+ hours of manual work per week.</li>
+            <li>Ran root-cause analysis on production anomalies, enabling fixes that cut defect-related costs by $200K/year.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-role">Data Analyst</div>
+        <div class="tl-org">Capital One, USA</div>
+        <div class="tl-date">Jan 2024 — Dec 2025</div>
+        <div class="tl-desc">
+          <ul>
+            <li>Built ETL workflows (AWS Glue + Airflow) processing 10M+ daily financial transactions into Redshift at 99.5% uptime.</li>
+            <li>Built Tableau dashboards for credit risk, fraud detection, and customer segmentation, cutting manual reporting 40%.</li>
+            <li>Trained Scikit-learn credit-default models at 87% accuracy, directly informing underwriting policy.</li>
+            <li>Ran A/B tests and cohort analysis on marketing campaigns, driving a 12% lift in campaign ROI.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-role">Business Analyst</div>
+        <div class="tl-org">Groovy Web</div>
+        <div class="tl-date">May 2020 — Jun 2022</div>
+        <div class="tl-desc">
+          <ul>
+            <li>Analyzed web/user behavior data (GA, SQL, Python) to optimize UX, lifting retention 22% and cutting bounce rate 18%.</li>
+            <li>Ran funnel &amp; CRO analysis that increased e-commerce conversion rates 15% across 12+ client accounts.</li>
+            <li>Delivered weekly/quarterly reporting that contributed to a 95% client retention rate.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CERTIFICATIONS & EDUCATION ============ -->
+<section id="credentials">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-tag">Credentials</div>
+      <div class="sec-title">Certifications &amp; Education</div>
+    </div>
+    <div class="cred-grid">
+      <div class="cred-card">
+        <div class="k">Certification</div>
+        <h4>AWS Certified Cloud Practitioner</h4>
+        <p>Amazon Web Services</p>
+      </div>
+      <div class="cred-card">
+        <div class="k">Certification</div>
+        <h4>Power BI Data Analyst Associate</h4>
+        <p>Microsoft Certified</p>
+      </div>
+      <div class="cred-card">
+        <div class="k">Education</div>
+        <h4>M.S. Computer Science</h4>
+        <p>Rowan University, USA</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONTACT / FOOTER ============ -->
+<footer id="contact">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="brand">Bhanu<span class="dot">.</span></div>
+      <div class="footer-links">
+        <a href="mailto:bhanu62704@gmail.com">bhanu62704@gmail.com</a>
+        <a href="tel:+13167710725">(316) 771-0725</a>
+        <span style="color:var(--muted); font-size:.9rem;">Smyrna, TN</span>
+        <a href="https://www.linkedin.com/in/bhanu-prakash-reddy-poosapati/" target="_blank">LinkedIn</a>
+        <a href="https://github.com/YOUR-GITHUB-USERNAME" target="_blank">GitHub</a>
+      </div>
+    </div>
+    <div class="footer-note">Built with real IPL data (2008–2024, Cricsheet.org) · All charts and queries on this site run on real, verifiable results — no mock data.</div>
+  </div>
+</footer>
+
+<script>
+// ---------------- PROJECT 2 LIVE PREVIEW CHART ----------------
+fetch('assets/dashboard_data.json').then(r=>r.json()).then(data=>{
+  const teamWin = data.team_win;
+  const trace = {
+    x: teamWin.win_pct, y: teamWin.team, type:'bar', orientation:'h',
+    marker:{color:'#3d5a6c'}
+  };
+  const layout = {
+    title:{text:'Team Win % (2008–2024) — Live Web Preview', font:{color:'#2b2b28', family:'Lora', size:14}},
+    paper_bgcolor:'#ffffff', plot_bgcolor:'#ffffff',
+    font:{color:'#7c7869', family:'Inter'},
+    margin:{l:170,r:30,t:50,b:40},
+    xaxis:{title:'Win %', gridcolor:'#e6e1d5'},
+    yaxis:{autorange:'reversed'}
+  };
+  Plotly.newPlot('dashChart1', [trace], layout, {displayModeBar:false, responsive:true});
+}).catch((err)=>{
+  console.error('Dashboard preview chart failed:', err);
+  document.getElementById('dashChart1').innerHTML =
+    '<p style="color:#7c7869; padding:40px; text-align:center;">Preview chart data not found — view via a local server or GitHub Pages (not a plain file:// path).</p>';
+});
+</script>
+
+</body>
+</html>
